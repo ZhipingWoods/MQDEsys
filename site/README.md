@@ -3,7 +3,8 @@
 A self-contained bilingual product page. No CDN, no build step.
 
 The published version is available at
-`https://zhipingwoods.github.io/MQDEsys/`.
+`https://zhipingwoods.github.io/MQDEsys/`; the documentation is served from
+`https://zhipingwoods.github.io/MQDEsys/docs/`.
 
 ```bash
 cd /path/to/MQDEsys

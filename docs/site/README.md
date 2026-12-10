@@ -40,4 +40,9 @@ The two editions are separate Sphinx projects with matching file names. Each pro
 
 ## Publishing
 
-Documentation can be published to GitHub Pages by building both editions and deploying `_build/html` as a static site. The build output is self-contained and requires no server-side runtime.
+The Pages workflow (`.github/workflows/pages.yml`) builds both editions and assembles one static site:
+
+- `/` — the English/Chinese product showcase from `site/`;
+- `/docs/` — this documentation, with English and Chinese editions.
+
+The assembled site is published to the `gh-pages` branch, which is the Pages source configured for this repository. The build output is self-contained and requires no server-side runtime.

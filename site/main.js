@@ -10,8 +10,8 @@
   const preferredTheme = store.get("mqde-showcase-theme", "dark");
   const localPreview = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
   const publicDocs = {
-    zh: "https://github.com/zhipingwoods/MQDEsys/blob/main/docs/site/zh/index.md",
-    en: "https://github.com/zhipingwoods/MQDEsys/blob/main/docs/site/en/index.md",
+    zh: "docs/zh/index.html",
+    en: "docs/en/index.html",
   };
 
   function syncLocalLinks(lang) {

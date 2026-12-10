@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://zhipingwoods.github.io/MQDEsys/">Live showcase</a>
+  <a href="https://zhipingwoods.github.io/MQDEsys/">Live showcase</a> &nbsp;·&nbsp;
+  <a href="https://zhipingwoods.github.io/MQDEsys/docs/">Documentation</a>
 </p>
 
 <p align="center">
@@ -15,7 +16,7 @@
   <img src="https://img.shields.io/badge/Python-%E2%89%A53.10-3776AB?logo=python" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react" alt="React 18">
   <img src="https://img.shields.io/badge/License-Apache%202.0-6C5CE7" alt="Apache License 2.0">
-  <a href="docs/site/en/index.md"><img src="https://img.shields.io/badge/Docs-English-1D5EFF" alt="English docs"></a>
+  <a href="https://zhipingwoods.github.io/MQDEsys/docs/en/"><img src="https://img.shields.io/badge/Docs-English-1D5EFF" alt="English docs"></a>
 </p>
 
 MQDEsys is an integrated platform for large-model quantization, evaluation and deployment. Given a model, a quantization recipe, evaluation datasets and target hardware, MQDEsys performs resource estimation, quantization, dataset evaluation, weight export, inference deployment and load testing, and records the complete experiment in one job.

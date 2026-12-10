@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://zhipingwoods.github.io/MQDEsys/">在线展示页</a>
+  <a href="https://zhipingwoods.github.io/MQDEsys/">在线展示页</a> &nbsp;·&nbsp;
+  <a href="https://zhipingwoods.github.io/MQDEsys/docs/">中文文档</a>
 </p>
 
 <p align="center">
@@ -15,7 +16,7 @@
   <img src="https://img.shields.io/badge/Python-%E2%89%A53.10-3776AB?logo=python" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react" alt="React 18">
   <img src="https://img.shields.io/badge/License-Apache%202.0-6C5CE7" alt="Apache License 2.0">
-  <a href="docs/site/zh/index.md"><img src="https://img.shields.io/badge/Docs-中文-1D5EFF" alt="中文文档"></a>
+  <a href="https://zhipingwoods.github.io/MQDEsys/docs/zh/"><img src="https://img.shields.io/badge/Docs-中文-1D5EFF" alt="中文文档"></a>
 </p>
 
 MQDEsys 是面向大模型量化、评测与部署的一体化实验平台。用户指定模型、量化配方、评测数据和目标硬件后，系统完成资源预估、量化、数据集评测、权重导出、推理部署和性能压测，并在统一的作业记录中保存全过程数据。
