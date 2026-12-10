@@ -3,16 +3,17 @@
 SPHINXBUILD ?= sphinx-build
 SPHINXOPTS  ?= -W --keep-going
 BUILD       := _build/html
+DOCTREES    := _build/doctrees
 
 .PHONY: html html-en html-zh landing clean
 
 html: html-en html-zh landing
 
 html-en:
-	$(SPHINXBUILD) $(SPHINXOPTS) -b html en $(BUILD)/en
+	$(SPHINXBUILD) $(SPHINXOPTS) -b html -d $(DOCTREES)/en en $(BUILD)/en
 
 html-zh:
-	$(SPHINXBUILD) $(SPHINXOPTS) -b html zh $(BUILD)/zh
+	$(SPHINXBUILD) $(SPHINXOPTS) -b html -d $(DOCTREES)/zh zh $(BUILD)/zh
 
 landing:
 	mkdir -p $(BUILD)
