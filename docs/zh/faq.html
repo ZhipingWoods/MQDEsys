@@ -1,0 +1,370 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="索引" href="genindex.html"><link rel="search" title="搜索" href="search.html"><link rel="prev" title="测试与质量门禁" href="advanced/testing.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>常见问题与排查 - MQDEsys 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=53fb7090" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">MQDEsys 文档</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">MQDEsys 文档</span>
+  
+</a><div class="lang-switch">
+  <a href="../en/faq.html" hreflang="en" lang="en">English</a>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="get_started/introduction.html">系统简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started/installation.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started/quickstart.html">快速开始</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">用户指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/estimate.html">资源预估与可部署性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/quantization.html">量化配方与算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/evaluation.html">数据集评测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/job_spec.html">作业配置参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/export.html">导出格式与一致性校验</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/deploy_benchmark.html">部署与压测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/web_ui.html">Web 界面导览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/rest_api.html">REST API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">进阶</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced/architecture.html">系统架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/extending.html">扩展系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/testing.html">测试与质量门禁</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">常见问题与排查</a></li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/faq.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="id1">
+<span id="常见问题与排查"></span><h1>常见问题与排查<a class="headerlink" href="#id1" title="链接到此标题。">¶</a></h1>
+<section id="id2">
+<span id="安装与启动"></span><h2>安装与启动<a class="headerlink" href="#id2" title="链接到此标题。">¶</a></h2>
+<p><strong><code class="docutils literal notranslate"><span class="pre">mqde:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code>。</strong> 可执行文件位于 <code class="docutils literal notranslate"><span class="pre">&lt;build-dir&gt;/bin/mqde</span></code>；将该目录加入 <code class="docutils literal notranslate"><span class="pre">PATH</span></code>，或使用完整路径调用。</p>
+<p><strong>CMake 找不到 <code class="docutils literal notranslate"><span class="pre">nlohmann_json</span></code>、<code class="docutils literal notranslate"><span class="pre">yaml-cpp</span></code>、<code class="docutils literal notranslate"><span class="pre">fmt</span></code>、<code class="docutils literal notranslate"><span class="pre">CLI11</span></code> 或 <code class="docutils literal notranslate"><span class="pre">httplib</span></code>。</strong> 安装对应依赖（Homebrew、apt 或 conda-forge），并通过 <code class="docutils literal notranslate"><span class="pre">-DCMAKE_PREFIX_PATH=&lt;prefix&gt;</span></code> 指定位置。<code class="docutils literal notranslate"><span class="pre">dev</span></code> 预设从 <code class="docutils literal notranslate"><span class="pre">$CONDA_PREFIX</span></code> 查找依赖，需先激活 conda 环境，或按<a class="reference internal" href="get_started/installation.html"><span class="std std-doc">安装</span></a>手动配置。</p>
+<p><strong>构建因警告失败。</strong> 项目启用 <code class="docutils literal notranslate"><span class="pre">-Wall</span> <span class="pre">-Wextra</span> <span class="pre">-Werror</span></code>，较新的编译器可能引入新的警告。建议提交问题报告，而非关闭该选项。</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">mqde._core</span></code> 导入失败。</strong> 该扩展仅在配置 <code class="docutils literal notranslate"><span class="pre">-DMQDE_WITH_PYTHON=ON</span></code> 且 Python 次版本与构建时一致（扩展文件名包含版本，如 <code class="docutils literal notranslate"><span class="pre">cpython-312</span></code>）时可用。更换 Python 版本后需重新构建。</p>
+<p><strong>服务返回 HTTP 403 <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">path</span> <span class="pre">is</span> <span class="pre">outside</span> <span class="pre">allowed</span> <span class="pre">roots</span></code>。</strong> 通过 <code class="docutils literal notranslate"><span class="pre">--allow</span> <span class="pre">&lt;模型上级目录&gt;</span></code>（可重复）启动服务。</p>
+<p><strong>服务返回 503 <code class="docutils literal notranslate"><span class="pre">server</span> <span class="pre">started</span> <span class="pre">without</span> <span class="pre">a</span> <span class="pre">GPU</span> <span class="pre">pool</span></code>。</strong> 使用 <code class="docutils literal notranslate"><span class="pre">--gpus</span> <span class="pre">&lt;ids&gt;</span></code> 启动服务，或提交 <code class="docutils literal notranslate"><span class="pre">deploy.device:</span> <span class="pre">cpu</span></code> 的 LLM 作业。VLA、WM、EWM 作业需要 GPU。</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">deploy.device=cpu</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">supported</span> <span class="pre">for</span> <span class="pre">model.type=llm</span></code>。</strong> 在作业配置中设置 <code class="docutils literal notranslate"><span class="pre">model.type:</span> <span class="pre">llm</span></code>（默认值为 <code class="docutils literal notranslate"><span class="pre">vla</span></code>）。</p>
+<p><strong>服务重启后作业列表为空，或作业始终显示“运行中”。</strong> 服务依据每个作业的 <code class="docutils literal notranslate"><span class="pre">events.jsonl</span></code> 重建状态；随服务进程一同终止的作业会保留运行中状态，需要重新提交。</p>
+</section>
+<section id="id3">
+<span id="量化结果"></span><h2>量化结果<a class="headerlink" href="#id3" title="链接到此标题。">¶</a></h2>
+<p><strong>GPTQ 结果在不同运行或不同机器之间不一致。</strong> Cholesky 分解与矩阵乘依赖 BLAS 线程数和设备，GPTQ 的逐层误差反馈会放大差异（Qwen2.5-0.5B 上 W4 约 1% PPL）。作业会记录 <code class="docutils literal notranslate"><span class="pre">env.torch_threads</span></code>，仅在该值相同时比较结果。</p>
+<p><strong>W2 或 W4A8 的 PPL 异常偏高。</strong> W2 属于实验性配方，在小模型上可能出现明显退化，对比页面因此使用对数轴。可结合敏感度分析，对敏感层使用混合精度。</p>
+<p><strong>文档中的数值与实际结果不一致。</strong> 除特别说明外，文档数值均基于 Qwen2.5-0.5B-Instruct、wikitext-2 测试集与 40 个 512-token 窗口。<code class="docutils literal notranslate"><span class="pre">llama-perplexity</span></code> 使用不同的计分协议（仅对每个 chunk 的后半段计分），只能与其自身结果比较。</p>
+<p><strong>导出表中出现 <code class="docutils literal notranslate"><span class="pre">unsupported</span></code>。</strong> 导出器的 <code class="docutils literal notranslate"><span class="pre">check()</span></code> 检测到无法表示的层（例如 AWQ 的 3-bit 权重、带量化激活的 compressed-tensors 整数权重、无法折叠的 AWQ/SmoothQuant 缩放）。具体原因记录在 <code class="docutils literal notranslate"><span class="pre">report.json</span></code> 中对应配方的 <code class="docutils literal notranslate"><span class="pre">export</span></code> 字段下。</p>
+</section>
+<section id="id4">
+<span id="部署"></span><h2>部署<a class="headerlink" href="#id4" title="链接到此标题。">¶</a></h2>
+<p><strong>阶段显示 <code class="docutils literal notranslate"><span class="pre">skipped</span></code>。</strong> 未找到引擎二进制，或缺少 CUDA 设备（vLLM / SGLang）。请设置 <code class="docutils literal notranslate"><span class="pre">MQDE_VLLM_BIN</span></code>、<code class="docutils literal notranslate"><span class="pre">MQDE_SGLANG_PYTHON</span></code>、<code class="docutils literal notranslate"><span class="pre">MQDE_LLAMA_SERVER_BIN</span></code>、<code class="docutils literal notranslate"><span class="pre">MQDE_LLAMACPP_BIN</span></code>，或按<a class="reference internal" href="get_started/installation.html"><span class="std std-doc">安装</span></a>构建至对应目录。</p>
+<p><strong>vLLM 拒绝 GPTQ checkpoint。</strong> vLLM 0.30.0 不接受非对称 4-bit GPTQ（<code class="docutils literal notranslate"><span class="pre">bits=4,</span> <span class="pre">sym=False</span></code>），而 <code class="docutils literal notranslate"><span class="pre">w4a16</span></code> 配方会产生该格式。请改用 AWQ 或 compressed-tensors 导出，或使用对称配方。</p>
+<p><strong>vLLM 启动失败（显存不足或 KV Cache 过小）。</strong> 报告会附带从 vLLM 日志提取的诊断信息。可在 GPU 空闲时提高 <code class="docutils literal notranslate"><span class="pre">deploy.vllm.gpu_memory_utilization</span></code>（默认 0.3）、降低 <code class="docutils literal notranslate"><span class="pre">max_model_len</span></code>，或释放显存。</p>
+<p><strong>GGUF 转换失败：<code class="docutils literal notranslate"><span class="pre">llama.cpp</span> <span class="pre">source</span> <span class="pre">with</span> <span class="pre">convert_hf_to_gguf.py</span> <span class="pre">not</span> <span class="pre">found</span></code>。</strong> 将 <code class="docutils literal notranslate"><span class="pre">MQDE_LLAMACPP_SRC</span></code> 指向 llama.cpp 源码目录。</p>
+<p><strong>Q4_K 显示“144 层回退”。</strong> 行长不是 256 倍数的张量会按 llama.cpp 规则回退到 Q5_0；对 Qwen2.5-0.5B 属于预期行为。</p>
+<p><strong>预估的最大并发显著低于 vLLM 的结果。</strong> 请选用 <code class="docutils literal notranslate"><span class="pre">vllm</span></code> 后端画像：其按批计算激活内存，在已核对的模型上处于 vLLM 自报数值的 0.83 至 0.95 区间。默认的 <code class="docutils literal notranslate"><span class="pre">hf_transformers</span></code> 画像按序列计算激活，结果为保守下限。</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">fit</span></code> 对 VLA 模型给出的速度估计偏高。</strong> 该公式按每步读取一次权重计算；VLA 单步包含多次去噪与视觉编码。应以同硬件上的 <code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">bench</span></code> 实测值为准。</p>
+</section>
+<section id="web">
+<span id="web-界面"></span><h2>Web 界面<a class="headerlink" href="#web" title="链接到此标题。">¶</a></h2>
+<p><strong>重新构建后页面仍为旧版本。</strong> 强制刷新浏览器，确认 <code class="docutils literal notranslate"><span class="pre">web/dist</span></code> 新于改动时间，并检查服务启动时 <code class="docutils literal notranslate"><span class="pre">--web</span></code> 指向的目录。</p>
+<p><strong>界面语言。</strong> Web 工作台当前以中文呈现，页面结构见<a class="reference internal" href="user_guides/web_ui.html"><span class="std std-doc">界面导览</span></a>。</p>
+<p><strong>是否可将服务暴露给其他机器？</strong> 不建议。服务默认不启用认证，应保持回环地址绑定，并通过 SSH 隧道访问。</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="advanced/testing.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">测试与质量门禁</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, MQDEsys contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">常见问题与排查</a><ul>
+<li><a class="reference internal" href="#id2">安装与启动</a></li>
+<li><a class="reference internal" href="#id3">量化结果</a></li>
+<li><a class="reference internal" href="#id4">部署</a></li>
+<li><a class="reference internal" href="#web">Web 界面</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=5d9206f7"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=cca77546"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

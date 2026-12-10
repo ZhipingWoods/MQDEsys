@@ -1,0 +1,466 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="索引" href="../genindex.html"><link rel="search" title="搜索" href="../search.html"><link rel="next" title="量化配方与算法" href="quantization.html"><link rel="prev" title="快速开始" href="../get_started/quickstart.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>资源预估与可部署性 - MQDEsys 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=53fb7090" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">MQDEsys 文档</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">MQDEsys 文档</span>
+  
+</a><div class="lang-switch">
+  <a href="../../en/user_guides/estimate.html" hreflang="en" lang="en">English</a>
+</div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/introduction.html">系统简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/quickstart.html">快速开始</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">用户指南</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">资源预估与可部署性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quantization.html">量化配方与算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">数据集评测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="job_spec.html">作业配置参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">导出格式与一致性校验</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deploy_benchmark.html">部署与压测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web_ui.html">Web 界面导览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rest_api.html">REST API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">进阶</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/architecture.html">系统架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extending.html">扩展系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/testing.html">测试与质量门禁</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">常见问题与排查</a></li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/user_guides/estimate.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="id1">
+<span id="资源预估与可部署性"></span><h1>资源预估与可部署性<a class="headerlink" href="#id1" title="链接到此标题。">¶</a></h1>
+<p>资源预估提供命令行、REST 接口与 Web 界面三种使用方式。性能指标为基于公式的估计，存在本机实测时以实测为准。</p>
+<p>本页的所有内容都只读取模型的 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 和 safetensors <em>头部</em>（即使是远程模型也只有几 KiB），从不读取权重。模型可以是本地目录，也可以是 <code class="docutils literal notranslate"><span class="pre">hf:&lt;org&gt;/&lt;name&gt;[&#64;revision]</span></code>。</p>
+<section id="id2">
+<span id="查看模型"></span><h2>查看模型<a class="headerlink" href="#id2" title="链接到此标题。">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mqde<span class="w"> </span>model<span class="w"> </span>inspect<span class="w"> </span>&lt;MODEL_DIR&gt;<span class="w">            </span><span class="c1"># 表格</span>
+mqde<span class="w"> </span>--json<span class="w"> </span>model<span class="w"> </span>inspect<span class="w"> </span>&lt;MODEL_DIR&gt;<span class="w">     </span><span class="c1"># JSON；加 --tensors 列出逐张量信息</span>
+</pre></div>
+</div>
+<p>输出包括架构族（与 <code class="docutils literal notranslate"><span class="pre">data/model_families/*.yaml</span></code> 匹配）、参数量、各组件的张量数与可量化层数，以及注意力布局（全注意力层与线性注意力层、KV 头数、head 维度）。</p>
+</section>
+<section id="mqde-estimate">
+<h2><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">estimate</span></code><a class="headerlink" href="#mqde-estimate" title="链接到此标题。">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mqde<span class="w"> </span>estimate<span class="w"> </span>-m<span class="w"> </span>&lt;MODEL_DIR&gt;<span class="w"> </span>-r<span class="w"> </span>bf16,w4a16,fp8<span class="w"> </span>--hw<span class="w"> </span>nvidia/rtx4090<span class="w"> </span>--ctx<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--conc<span class="w"> </span><span class="m">1</span>,8,64
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-m,</span> <span class="pre">--model</span></code>（必填）</p></td>
+<td><p>本地目录或 <code class="docutils literal notranslate"><span class="pre">hf:org/name[&#64;rev]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-r,</span> <span class="pre">--recipe</span></code></p></td>
+<td><p>逗号分隔的配方（<code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">recipes</span></code> 可列出）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--hw</span></code></p></td>
+<td><p>硬件画像 id（<code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">hardware</span></code> 可列出）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--backend</span></code></p></td>
+<td><p>后端画像（默认 <code class="docutils literal notranslate"><span class="pre">hf_transformers</span></code>；另有 <code class="docutils literal notranslate"><span class="pre">vllm</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--conc</span></code></p></td>
+<td><p>并发数；写成 <code class="docutils literal notranslate"><span class="pre">1,8,32</span></code> 这样的列表时还会输出曲线</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--ctx</span></code></p></td>
+<td><p>语言模型上下文 token 数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--images</span></code>、<code class="docutils literal notranslate"><span class="pre">--text-tokens</span></code>、<code class="docutils literal notranslate"><span class="pre">--resolution</span></code></p></td>
+<td><p>VLA / 视觉输入</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--util</span></code></p></td>
+<td><p>可用显存比例</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--also-quantize</span></code></p></td>
+<td><p>额外量化的模态，例如 <code class="docutils literal notranslate"><span class="pre">action</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>对一个与 Qwen2.5-0.5B 同形状的模型，在 RTX 4090 画像上、4096 上下文时，每个配方的输出如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>== W4A16 on GeForce RTX 4090 (sm_89)  [W: INT4 asym g128 mse | A: FP16/BF16 | KV: FP16/BF16]
+   weights 437.08 MiB (qmeta 6.67 MiB) | KV+state 48.00 MiB (12.00 KiB /token) | activation 293.58 MiB | runtime 512.00 MiB
+   PEAK 1.30 GiB / capacity 21.59 GiB  -&gt;  DEPLOYABLE   max concurrency 58
+</pre></div>
+</div>
+<p>怎么读：</p>
+<ul class="simple">
+<li><p><strong>weights / qmeta</strong>：按配方计算的每个张量字节数，加上 scale 与零点（qmeta）。架构模板要求保持高精度的层（embedding、<code class="docutils literal notranslate"><span class="pre">lm_head</span></code> 等）按原始大小计。</p></li>
+<li><p><strong>KV+state</strong>：KV Cache 只统计全注意力层；线性注意力层每条序列持有恒定大小的循环状态与卷积状态。</p></li>
+<li><p><strong>activation、runtime</strong>：经验激活峰值，以及后端画像（<code class="docutils literal notranslate"><span class="pre">data/backends/*.yaml</span></code>）给出的固定开销和分配器系数。</p></li>
+<li><p><strong>capacity</strong> 是设备显存乘以可用比例（界面默认 0.9；23.99 GiB 变成 21.59 GiB）；<strong>PEAK</strong> 是所请求并发下的总和；<strong>max concurrency</strong> 是仍能装下的最大并发。</p></li>
+<li><p><strong>latency floor（延迟下界）</strong>：<code class="docutils literal notranslate"><span class="pre">max(FLOPs</span> <span class="pre">/</span> <span class="pre">(峰值算力</span> <span class="pre">×</span> <span class="pre">MFU),</span> <span class="pre">读取字节数</span> <span class="pre">/</span> <span class="pre">(带宽</span> <span class="pre">×</span> <span class="pre">eta))</span></code>，不含 kernel 启动开销。它是下界，不是预测值。</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>后端画像带有 <code class="docutils literal notranslate"><span class="pre">activation_model</span></code>。默认的 <code class="docutils literal notranslate"><span class="pre">per_seq</span></code> 按 Hugging Face eager 的做法，给每条并发序列都计一份激活内存。<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 画像用 <code class="docutils literal notranslate"><span class="pre">batched</span></code>（ADR-0003）：vLLM 把所有序列拼成一个最多 <code class="docutils literal notranslate"><span class="pre">max_batched_tokens</span></code> 个 token 的批，所以激活内存只按 <code class="docutils literal notranslate"><span class="pre">min(上下文</span> <span class="pre">×</span> <span class="pre">并发,</span> <span class="pre">max_batched_tokens)</span></code> 个 token 计一次。对照 vLLM 0.30 自己的启动报告，没有任何拟合系数：<code class="docutils literal notranslate"><span class="pre">vllm</span></code> 画像在 Qwen2.5-7B（1k、8k、32k 上下文）上预估的最大并发是 vLLM 的 0.83 到 0.95，在 Qwen2.5-0.5B 上是 0.92 到 0.94；旧的 <code class="docutils literal notranslate"><span class="pre">per_seq</span></code> 在小模型上偏低 7 到 8.5 倍，在 7B 的 32k 上下文上连一条序列都放不下。目前的证据是一种 GPU、一个引擎版本、两个模型；<code class="docutils literal notranslate"><span class="pre">max_num_seqs</span></code> 没有建模，其他批处理引擎没有数据。</p>
+</div>
+<p>相关命令：<code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">recipes</span></code>、<code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">hardware</span></code>、<code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">probe</span></code>（本机），以及 <code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">claim</span> <span class="pre">&lt;MODEL_DIR&gt;</span> <span class="pre">-H</span> <span class="pre">&lt;hw&gt;</span> <span class="pre">--min-tps</span> <span class="pre">1</span></code>（保守与乐观的吞吐上下界，以及仍满足阈值的最大上下文）。</p>
+</section>
+<section id="mqde-fit">
+<span id="mqde-fit能不能部署部署得多好"></span><h2><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">fit</span></code>：能不能部署，部署得多好<a class="headerlink" href="#mqde-fit" title="链接到此标题。">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">fit</span></code> 把一批本地模型对照目标系统排序，并为每个模型选出装得下的最优配方。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mqde<span class="w"> </span>fit<span class="w"> </span>&lt;LIBRARY_DIR_OR_MODEL_DIR&gt;...<span class="w"> </span>--hw<span class="w"> </span>nvidia/rtx4090<span class="w"> </span>--use-case<span class="w"> </span>chat<span class="w"> </span>--ctx<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--conc<span class="w"> </span><span class="m">1</span><span class="w"> </span>--sort<span class="w"> </span>score
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models...</span></code>（必填）</p></td>
+<td><p>模型目录或模型库根目录（子目录里含 <code class="docutils literal notranslate"><span class="pre">config.json</span></code> 的目录）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--hw</span></code></p></td>
+<td><p>硬件画像 id</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gpus</span></code></p></td>
+<td><p>相同 GPU 的数量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--ram</span></code></p></td>
+<td><p>系统内存 GiB（默认自动探测）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--use-case</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code>、<code class="docutils literal notranslate"><span class="pre">general</span></code>、<code class="docutils literal notranslate"><span class="pre">chat</span></code>、<code class="docutils literal notranslate"><span class="pre">coding</span></code>、<code class="docutils literal notranslate"><span class="pre">reasoning</span></code>、<code class="docutils literal notranslate"><span class="pre">multimodal</span></code>、<code class="docutils literal notranslate"><span class="pre">vla</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--ctx</span></code>、<code class="docutils literal notranslate"><span class="pre">--conc</span></code></p></td>
+<td><p>上下文 token 数、并发序列数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--quant</span></code></p></td>
+<td><p>强制使用某个配方，而不是选最优的</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--sort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">score</span></code>、<code class="docutils literal notranslate"><span class="pre">tps</span></code>、<code class="docutils literal notranslate"><span class="pre">params</span></code>、<code class="docutils literal notranslate"><span class="pre">mem</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每一行包含适配等级（<strong>perfect、good、marginal、too tight</strong>）、运行模式（GPU、MoE 卸载、CPU 卸载……）、所选量化、显存、估计速度，以及由质量、速度、适配度和上下文构成的 0-100 分。算法和全部常数沿用 llmfit，放在 <code class="docutils literal notranslate"><span class="pre">data/fit/fit.yaml</span></code>；改动任何一个常数都会改变所有结论，所以按接口变更来评审。</p>
+<p>速度附带置信度标签：<code class="docutils literal notranslate"><span class="pre">estimated</span></code>（带宽屋顶线），或在 <code class="docutils literal notranslate"><span class="pre">data/benchmarks/</span></code> 里存在相同硬件的实测时为 <code class="docutils literal notranslate"><span class="pre">measured_local</span></code> / <code class="docutils literal notranslate"><span class="pre">measured_community</span></code>（由 <code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">bench</span></code> 写入，目前只支持 VLA 模型）。一个已知缺口：对 VLA 模型，公式高估了实测步速约 10.6 倍（实测 4.41 steps/s），所以不要相信 VLA 的公式速度。</p>
+<p>Web 页面 <a class="reference internal" href="web_ui.html#id1"><span class="std std-ref">部署预评估</span></a> 展示同样的分析，并带一个跨硬件规划（<code class="docutils literal notranslate"><span class="pre">/api/v1/fit:plan</span></code>），列出每个硬件画像上的最佳配方。</p>
+</section>
+<section id="id3">
+<span id="硬件与后端画像"></span><h2>硬件与后端画像<a class="headerlink" href="#id3" title="链接到此标题。">¶</a></h2>
+<p>画像是 YAML：<code class="docutils literal notranslate"><span class="pre">data/hardware_db/&lt;vendor&gt;/&lt;id&gt;.yaml</span></code>（显存、带宽、各精度峰值算力、原生支持格式）和 <code class="docutils literal notranslate"><span class="pre">data/backends/&lt;name&gt;.yaml</span></code>。已有 NVIDIA 画像：<code class="docutils literal notranslate"><span class="pre">rtx4090</span></code>、<code class="docutils literal notranslate"><span class="pre">a100-80g</span></code>、<code class="docutils literal notranslate"><span class="pre">h100-sxm</span></code>、<code class="docutils literal notranslate"><span class="pre">jetson-agx-orin-32g/64g</span></code>、<code class="docutils literal notranslate"><span class="pre">jetson-orin-nx-16g</span></code>、<code class="docutils literal notranslate"><span class="pre">jetson-orin-nano-8g</span></code>、<code class="docutils literal notranslate"><span class="pre">jetson-agx-thor</span></code>、<code class="docutils literal notranslate"><span class="pre">dgx-spark-gb10</span></code>，以及 AMD MI300X、Intel Gaudi 2、MetaX C500、Ascend 910B。硬件页可卡片式选择这些画像并直接带入新建作业。<code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">probe</span></code> 通过 NVML（动态加载）探测 NVIDIA GPU 和主机 CPU；没有匹配画像的机器上，设备只是不显示画像。</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="quantization.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">量化配方与算法</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../get_started/quickstart.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">快速开始</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, MQDEsys contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">资源预估与可部署性</a><ul>
+<li><a class="reference internal" href="#id2">查看模型</a></li>
+<li><a class="reference internal" href="#mqde-estimate"><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">estimate</span></code></a></li>
+<li><a class="reference internal" href="#mqde-fit"><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">fit</span></code>：能不能部署，部署得多好</a></li>
+<li><a class="reference internal" href="#id3">硬件与后端画像</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5d9206f7"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=cca77546"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

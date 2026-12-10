@@ -1,0 +1,481 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Dataset evaluation" href="evaluation.html"><link rel="prev" title="Resource estimation and deployability" href="estimate.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Quantization recipes and algorithms - MQDEsys Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=53fb7090" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">MQDEsys Documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">MQDEsys Documentation</span>
+  
+</a><div class="lang-switch">
+  <a href="../../zh/user_guides/quantization.html" hreflang="zh" lang="zh">中文</a>
+</div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/quickstart.html">Quick start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="estimate.html">Resource estimation and deployability</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Quantization recipes and algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluation.html">Dataset evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="job_spec.html">Job spec reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Export formats and consistency checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deploy_benchmark.html">Deployment and benchmarking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web_ui.html">Web UI tour</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rest_api.html">REST API reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/extending.html">Extending the system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/testing.html">Testing and quality gates</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">FAQ and troubleshooting</a></li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/user_guides/quantization.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="quantization-recipes-and-algorithms">
+<h1>Quantization recipes and algorithms<a class="headerlink" href="#quantization-recipes-and-algorithms" title="Link to this heading">¶</a></h1>
+<p>A job combines a <strong>recipe</strong> (the data format for weights, activations and KV cache) with an <strong>algorithm</strong> (how quantized values are selected). Both are data-driven: recipes live in <code class="docutils literal notranslate"><span class="pre">data/recipes/*.yaml</span></code> and algorithms in <code class="docutils literal notranslate"><span class="pre">data/algorithms.yaml</span></code>.</p>
+<section id="recipes">
+<h2>Recipes<a class="headerlink" href="#recipes" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">recipes</span></code> lists the built-in recipes:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Recipe</p></th>
+<th class="head"><p>Weights</p></th>
+<th class="head"><p>Activations</p></th>
+<th class="head"><p>Default algorithm</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bf16</span></code></p></td>
+<td><p>none (baseline)</p></td>
+<td><p>none</p></td>
+<td><p>none</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">w8a16</span></code></p></td>
+<td><p>INT8 symmetric, per-channel, min/max</p></td>
+<td><p>16-bit</p></td>
+<td><p>rtn</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fp8</span></code></p></td>
+<td><p>FP8 E4M3, per-channel</p></td>
+<td><p>FP8 E4M3, dynamic per-token</p></td>
+<td><p>rtn</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">w4a16</span></code></p></td>
+<td><p>INT4 asymmetric, per-group (128), MSE range search</p></td>
+<td><p>16-bit</p></td>
+<td><p>gptq</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">w4a8</span></code></p></td>
+<td><p>INT4 symmetric, per-group (128), MSE</p></td>
+<td><p>INT8 symmetric, dynamic per-token</p></td>
+<td><p>smoothquant+gptq</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">w2a16</span></code></p></td>
+<td><p>INT2 asymmetric, group 64, MSE</p></td>
+<td><p>16-bit</p></td>
+<td><p>gptq</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">w2a8</span></code></p></td>
+<td><p>INT2 asymmetric, group 64, MSE</p></td>
+<td><p>INT8 dynamic per-token</p></td>
+<td><p>gptq</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Built-in recipes cover 8, 4 and 2-bit weights. Per-layer <code class="docutils literal notranslate"><span class="pre">mixed_precision</span></code> overrides can set integer layers to any integer bit width; the GPTQ exporter accepts 2, 3, 4 and 8 bit. FP8 recipes quantize both weights and activations. Native FP8 kernels require sm_89 or newer, or MI300 architecture.</p>
+<p>W4A8, W2A8 and FP8 use dynamic per-token activation quantization by default. For static per-tensor activation scales, set <code class="docutils literal notranslate"><span class="pre">quant.act_static</span></code> to <code class="docutils literal notranslate"><span class="pre">minmax</span></code>, <code class="docutils literal notranslate"><span class="pre">ema</span></code> or <code class="docutils literal notranslate"><span class="pre">percentile</span></code> (CLI <code class="docutils literal notranslate"><span class="pre">--act-static</span></code>).</p>
+</section>
+<section id="algorithms">
+<h2>Algorithms<a class="headerlink" href="#algorithms" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/algorithms</span></code> or <code class="docutils literal notranslate"><span class="pre">data/algorithms.yaml</span></code> lists all algorithms; the server rejects unknown names.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Calibration</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rtn</span></code></p></td>
+<td><p>quantizer</p></td>
+<td><p>no</p></td>
+<td><p>Round-to-nearest using the recipe’s range search (min/max or MSE).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gptq</span></code></p></td>
+<td><p>quantizer</p></td>
+<td><p>yes</p></td>
+<td><p>Per-layer second-order (Hessian) column-wise error compensation on captured FP activations (<code class="docutils literal notranslate"><span class="pre">block_size</span> <span class="pre">128</span></code>, <code class="docutils literal notranslate"><span class="pre">damp</span> <span class="pre">0.01</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hqq</span></code></p></td>
+<td><p>quantizer</p></td>
+<td><p>no</p></td>
+<td><p>Half-Quadratic Quantization: data-free proximal optimization of scale/zero, suited to 2-bit cases without calibration data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">awq</span></code></p></td>
+<td><p>transform</p></td>
+<td><p>yes</p></td>
+<td><p>Searches per-input-channel scaling (20-step grid) to minimize output error, followed by RTN.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">smoothquant</span></code></p></td>
+<td><p>transform</p></td>
+<td><p>yes</p></td>
+<td><p>Migrates activation outliers into weights (`s = max</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">awq+gptq</span></code>, <code class="docutils literal notranslate"><span class="pre">smoothquant+gptq</span></code>, <code class="docutils literal notranslate"><span class="pre">awq+hqq</span></code></p></td>
+<td><p>combo</p></td>
+<td><p>yes</p></td>
+<td><p>Applies the transform first, then the corresponding quantizer to the scaled weights.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Composition permits at most one transform (<code class="docutils literal notranslate"><span class="pre">awq</span></code> or <code class="docutils literal notranslate"><span class="pre">smoothquant</span></code>) joined with <code class="docutils literal notranslate"><span class="pre">+</span></code> to at most one quantizer (<code class="docutils literal notranslate"><span class="pre">rtn</span></code>, <code class="docutils literal notranslate"><span class="pre">gptq</span></code> or <code class="docutils literal notranslate"><span class="pre">hqq</span></code>). <code class="docutils literal notranslate"><span class="pre">algorithm:</span> <span class="pre">recipe</span></code> (the default) uses the recipe’s default algorithm.</p>
+<p>Blocks are quantized sequentially; the calibration input for block <em>i</em> is the output of quantized blocks 0..i-1. Calibration data comes from wikitext-2 train (<code class="docutils literal notranslate"><span class="pre">calibration.n_samples</span></code> windows of <code class="docutils literal notranslate"><span class="pre">seq_len</span></code> tokens). AWQ/SmoothQuant scaling is shared by layers reading the same input (q/k/v, gate/up) and folded into the preceding normalization or projection layer, so the model remains mathematically equivalent in floating point and can be exported (see <a class="reference internal" href="export.html"><span class="std std-doc">Export</span></a>). In grouped-query attention (GQA) models, the input width of <code class="docutils literal notranslate"><span class="pre">o_proj</span></code> differs from the output width of <code class="docutils literal notranslate"><span class="pre">v_proj</span></code>, so <code class="docutils literal notranslate"><span class="pre">o_proj</span></code> is not smoothed.</p>
+</section>
+<section id="mixed-precision">
+<h2>Mixed precision<a class="headerlink" href="#mixed-precision" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">quant.mixed_precision.rules</span></code> is an ordered list; the first matching rule applies. A rule contains <code class="docutils literal notranslate"><span class="pre">match</span></code> and either <code class="docutils literal notranslate"><span class="pre">bits</span></code> or <code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">match:</span> <span class="pre">&quot;block:3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;block:0-2&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;block:-1&quot;</span></code> selects decoder blocks (negative indices count from the end);</p></li>
+<li><p>other <code class="docutils literal notranslate"><span class="pre">match</span></code> values are regular expressions searched in module paths, for example <code class="docutils literal notranslate"><span class="pre">&quot;mlp\\.down_proj$&quot;</span></code>.</p></li>
+</ul>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">quant</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">recipe</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">w4a16</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">algorithm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gptq</span>
+<span class="w">  </span><span class="nt">mixed_precision</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="s">"block:0"</span><span class="p p-Indicator">,</span><span class="nt"> bits</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="s">"mlp\\.down_proj$"</span><span class="p p-Indicator">,</span><span class="nt"> bits</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="s">"lm_head"</span><span class="p p-Indicator">,</span><span class="nt"> skip</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p>Per-layer overrides carry into export: GPTQ writes GPTQModel’s <code class="docutils literal notranslate"><span class="pre">dynamic</span></code> config, AWQ writes <code class="docutils literal notranslate"><span class="pre">modules_to_not_convert</span></code>, and compressed-tensors writes additional <code class="docutils literal notranslate"><span class="pre">config_groups</span></code>.</p>
+<p><strong>Sensitivity analysis</strong> (<code class="docutils literal notranslate"><span class="pre">analysis.sensitivity:</span> <span class="pre">block</span> <span class="pre">|</span> <span class="pre">type</span></code>) restores groups of layers to floating point one at a time and measures the recovered PPL degradation. The report ranks the groups and, within the weight-memory budget, suggests a rule expected to recover 50% of the degradation. The suggestion adds the independent effect of each group and is therefore optimistic; validate it with a new job. The web UI can generate that validation job directly from the suggestion.</p>
+</section>
+<section id="kv-cache-quantization">
+<h2>KV cache quantization<a class="headerlink" href="#kv-cache-quantization" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">quant.kv</span></code> fake-quantizes the keys and values entering attention to assess accuracy. The actual KV cache data type in the inference engine is determined by the engine’s own settings.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">quant</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">kv</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="nv">int</span><span class="p p-Indicator">,</span><span class="nt"> bits</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nt"> symmetric</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">,</span><span class="nt"> method</span><span class="p">:</span><span class="w"> </span><span class="nv">kivi</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">method:</span> <span class="pre">kivi</span></code> quantizes keys per-channel and values per-token; <code class="docutils literal notranslate"><span class="pre">method:</span> <span class="pre">naive</span></code> uses the same granularity for both (<code class="docutils literal notranslate"><span class="pre">granularity:</span> <span class="pre">per_token</span> <span class="pre">|</span> <span class="pre">per_head</span> <span class="pre">|</span> <span class="pre">per_channel</span></code>). Formats are <code class="docutils literal notranslate"><span class="pre">int</span></code> with <code class="docutils literal notranslate"><span class="pre">bits</span></code>, or <code class="docutils literal notranslate"><span class="pre">fp8_e4m3</span></code> (CLI <code class="docutils literal notranslate"><span class="pre">--kv</span> <span class="pre">int8</span></code>, <code class="docutils literal notranslate"><span class="pre">--kv</span> <span class="pre">int4</span></code>, <code class="docutils literal notranslate"><span class="pre">--kv</span> <span class="pre">fp8</span></code>). On Qwen2.5-0.5B, INT8 KIVI changes PPL by about -0.01% to -0.03% (W4A16 without KV quantization: 20.411; with KV quantization: 20.408); naive per-token key quantization performs worse because Qwen2 keys contain outlier channels.</p>
+</section>
+<section id="evaluation-positions">
+<h2>Evaluation positions<a class="headerlink" href="#evaluation-positions" title="Link to this heading">¶</a></h2>
+<p>Each recipe reports PPL at up to three positions: <strong>pretrain</strong> (original model), <strong>fake_quant_wo_kv</strong> (quantized weights and activations) and <strong>fake_quant</strong> (adding KV cache quantization). Export adds <strong>real</strong> (weights read back from the checkpoint), and deployment adds <strong>served</strong> (the served model). All positions use the same 40 windows of 512 tokens from the wikitext-2 test set by default, so results within a job are directly comparable. PPL from llama.cpp’s own tools uses a different protocol and is comparable only within its own table.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="evaluation.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Dataset evaluation</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="estimate.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Resource estimation and deployability</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, MQDEsys contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Quantization recipes and algorithms</a><ul>
+<li><a class="reference internal" href="#recipes">Recipes</a></li>
+<li><a class="reference internal" href="#algorithms">Algorithms</a></li>
+<li><a class="reference internal" href="#mixed-precision">Mixed precision</a></li>
+<li><a class="reference internal" href="#kv-cache-quantization">KV cache quantization</a></li>
+<li><a class="reference internal" href="#evaluation-positions">Evaluation positions</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=1b390748"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=cca77546"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

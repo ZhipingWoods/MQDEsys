@@ -1,0 +1,584 @@
+<!doctype html>
+<html class="no-js" lang="zh-CN" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="索引" href="genindex.html"><link rel="search" title="搜索" href="search.html"><link rel="next" title="系统简介" href="get_started/introduction.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>MQDEsys 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=53fb7090" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="#"><div class="brand">MQDEsys 文档</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><div class="sidebar-scroll"><a class="sidebar-brand" href="#">
+  
+  <span class="sidebar-brand-text">MQDEsys 文档</span>
+  
+</a><div class="lang-switch">
+  <a href="../en/index.html" hreflang="en" lang="en">English</a>
+</div><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="搜索" name="q" aria-label="搜索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="get_started/introduction.html">系统简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started/installation.html">安装</a></li>
+<li class="toctree-l1"><a class="reference internal" href="get_started/quickstart.html">快速开始</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">用户指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/estimate.html">资源预估与可部署性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/quantization.html">量化配方与算法</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/evaluation.html">数据集评测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/job_spec.html">作业配置参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/export.html">导出格式与一致性校验</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/deploy_benchmark.html">部署与压测</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/web_ui.html">Web 界面导览</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/rest_api.html">REST API 参考</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">进阶</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced/architecture.html">系统架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/extending.html">扩展系统</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/testing.html">测试与质量门禁</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题与排查</a></li>
+</ul>
+
+</div></div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/index.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="mqdesys">
+<h1>MQDEsys<a class="headerlink" href="#mqdesys" title="链接到此标题。">¶</a></h1>
+<p><strong>MQDEsys</strong>（Model Quantization &amp; Deployment Evaluation System，模型量化部署评估系统）用于评估模型在指定量化配方与目标硬件上的部署效果。系统以模型、量化配方（W8A16、FP8、W4A16、W4A8、W2A16、W2A8）、评测数据和目标硬件为输入，完成资源预估、量化、数据集评测、真实低比特 checkpoint 导出、推理部署与压力测试，并在 Web 界面中呈现完整过程，直至定位精度损失最大的层。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>本文档描述 MQDEsys 当前发布版本的系统架构、接口和使用方式。示例中的配置、模型和评测数据用于说明典型工作流；实际部署时请替换为目标模型、数据集和硬件。</p>
+</div>
+<section id="id1">
+<span id="界面预览"></span><h2>界面预览<a class="headerlink" href="#id1" title="链接到此标题。">¶</a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<img alt="" class="sd-card-img-top" src="_images/ui-jobs.png" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+作业与执行</div>
+<p class="sd-card-text">全流程、仅量化、仅评测、部署评测统一管理；阶段、进度、模式一眼可见。</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<img alt="" class="sd-card-img-top" src="_images/ui-job-llm.png" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+作业详情</div>
+<p class="sd-card-text">进度环、阶段流水线、实时日志、指标和逐配方误差分析。</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<img alt="" class="sd-card-img-top" src="_images/ui-hardware.png" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+硬件与后端</div>
+<p class="sd-card-text">后端环境、目标设备探针、算力折线图和分组硬件画像。</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<img alt="" class="sd-card-img-top" src="_images/ui-new-eval.png" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+新建评测作业</div>
+<p class="sd-card-text">checkpoint、数据集、运行参数三段式；高级选项折叠。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+快速开始</div>
+<p class="sd-card-text">预估模型、运行一次量化作业、在界面中查看结果。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="get_started/quickstart.html"><span class="doc">快速开始</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+预估与适配</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">estimate</span></code> 与 <code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">fit</span></code>：不加载权重即可得到显存、KV Cache、并发和可部署性。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guides/estimate.html"><span class="doc">资源预估与可部署性</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+量化</div>
+<p class="sd-card-text">RTN、GPTQ、AWQ、SmoothQuant、组合算法、FP8、混合精度、KV Cache 量化。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guides/quantization.html"><span class="doc">量化配方与算法</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+导出与校验</div>
+<p class="sd-card-text">GPTQ、AWQ、compressed-tensors、GGUF、Marlin 打包，以及伪量化/真实量化一致性检查。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guides/export.html"><span class="doc">导出格式与一致性校验</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+部署与压测</div>
+<p class="sd-card-text">llama.cpp（CPU 与 Metal）、vLLM、压测、部署后 PPL、OOM 边界搜索。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guides/deploy_benchmark.html"><span class="doc">部署与压测</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Web 界面与 REST API</div>
+<p class="sd-card-text">逐页介绍界面，以及背后的 HTTP 接口。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guides/web_ui.html"><span class="doc">Web 界面导览</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+数据集评测</div>
+<p class="sd-card-text">离线 PPL / QA / MCQ、EvalScope 144 个数据集目录、指标与报告。</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="user_guides/evaluation.html"><span class="doc">数据集评测</span></a></div>
+</div>
+</div>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">入门</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="get_started/introduction.html">系统简介</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="get_started/introduction.html#id2">定位</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/introduction.html#id3">核心流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/introduction.html#id4">支持范围</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/introduction.html#id5">系统组成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/introduction.html#id6">作业模式</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="get_started/installation.html">安装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="get_started/installation.html#id2">1. 准备本机工具链</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/installation.html#c">2. 构建 C++ 核心</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/installation.html#python">3. Python 环境</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/installation.html#web">4. Web 界面</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/installation.html#id3">5. 启动服务</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="get_started/quickstart.html">快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="get_started/quickstart.html#id2">1. 资源预估</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/quickstart.html#id3">2. 运行量化作业</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/quickstart.html#web">3. 在 Web 界面中查看结果</a></li>
+<li class="toctree-l2"><a class="reference internal" href="get_started/quickstart.html#id4">4. 延伸阅读</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">用户指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/estimate.html">资源预估与可部署性</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/estimate.html#id2">查看模型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/estimate.html#mqde-estimate"><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">estimate</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/estimate.html#mqde-fit"><code class="docutils literal notranslate"><span class="pre">mqde</span> <span class="pre">fit</span></code>：能不能部署，部署得多好</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/estimate.html#id3">硬件与后端画像</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/quantization.html">量化配方与算法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/quantization.html#id2">配方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/quantization.html#id3">算法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/quantization.html#id4">混合精度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/quantization.html#kv-cache">KV Cache 量化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/quantization.html#id5">评估位点</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/evaluation.html">数据集评测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#benchmark">离线 benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#runner">原生数据集 runner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#evalscope">EvalScope 数据集目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#id2">界面流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#id3">作业配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#id4">报告</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/evaluation.html#id5">新增离线数据集</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/job_spec.html">作业配置参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/job_spec.html#id2">最小示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/job_spec.html#yaml-llm">YAML 字段（LLM 作业）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/job_spec.html#id3">命令行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/job_spec.html#vla">VLA 作业</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/job_spec.html#id4">事件与报告</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/export.html">导出格式与一致性校验</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/export.html#id2">支持的格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/export.html#id3">平滑系数折叠</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/export.html#checkpoint">混合精度 checkpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/export.html#gguf">GGUF 细节</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/export.html#marlin">Marlin 打包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/export.html#id4">一致性校验</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/deploy_benchmark.html">部署与压测</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/deploy_benchmark.html#llama-cpp-gguf">llama.cpp（GGUF）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/deploy_benchmark.html#vllm">vLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/deploy_benchmark.html#sglang">SGLang</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/deploy_benchmark.html#id2">基础组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/deploy_benchmark.html#id3">预估与实测对照</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/web_ui.html">Web 界面导览</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id1">部署预评估</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id2">模型结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id3">资源预估</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id4">新建作业</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id5">作业列表与作业页</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id6">配方对比</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/web_ui.html#id7">硬件与后端、模型目录</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guides/rest_api.html">REST API 参考</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/rest_api.html#id1">系统</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/rest_api.html#id2">模型与预估</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/rest_api.html#id3">模型目录与下载</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guides/rest_api.html#id4">作业</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">进阶</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced/architecture.html">系统架构</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="advanced/architecture.html#id2">运行时结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/architecture.html#c">C++ 模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/architecture.html#python">Python 包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/architecture.html#id7">技术选型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/architecture.html#id8">部署拓扑</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/extending.html">扩展系统</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="advanced/extending.html#id2">新增量化算法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/extending.html#id3">新增导出格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/extending.html#id4">新增部署后端</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/extending.html#id5">新增模型架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/extending.html#kv">新增配方或 KV 量化方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced/extending.html#api">新增硬件画像、API 路由或页面</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/testing.html">测试与质量门禁</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="advanced/testing.html#id2">构建文档</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题与排查</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="get_started/introduction.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">系统简介</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, MQDEsys contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">MQDEsys</a><ul>
+<li><a class="reference internal" href="#id1">界面预览</a><ul>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=5d9206f7"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=cca77546"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
